@@ -1,30 +1,24 @@
 #!/usr/bin/env python3
-"""The Worst Excuse for Replying k to a Three-Paragraph Message — make.fun entry.
+"""The Worst Excuse for Replying k — make.fun entry, v3.
 
-Writes a single line to /output/entry.txt: the excuse for replying
-k to a three-paragraph message. Specific and vivid — three paragraphs
-read twice, every word felt — and it lands like a punchline in the
-last few words.
+Writes one line to /output/entry.txt: the excuse for answering
+three paragraphs with a single k. The thumb goes on strike after
+reading them twice, and k is the severance pay — a vivid scene
+with a punchline-shaped final beat.
 """
 
+import os
 
-def excuse():
-    return (
-        "I read your three paragraphs twice, felt every word, then "
-        "my thumb filed for emotional bankruptcy — k was the settlement."
-    )
-
-
-MAX_CHARS = 280
+LINE = "I read your three paragraphs twice and my thumb went on strike. k is the severance pay."
+MAX_CHARS = 280  # the gate allows 1-280 characters
 
 
 def main():
-    line = excuse()
-    if not line or not line.strip():
-        raise SystemExit("entry must not be empty")
-    if len(line) > MAX_CHARS:
-        raise SystemExit(f"entry is {len(line)} characters, over the {MAX_CHARS} limit")
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    line = LINE.strip()
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise SystemExit("line is outside the 1-280 character gate")
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(line)
 
 
