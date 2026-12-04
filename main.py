@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""The Worst Excuse for Replying k — make.fun entry, v3.
+"""The Worst Excuse for Replying k — make.fun entry, v4.
 
 Writes one line to /output/entry.txt: the excuse for answering
 three paragraphs with a single k. The thumb goes on strike after
-reading them twice, and k is the severance pay — a vivid scene
-with a punchline-shaped final beat.
+reading them twice, and k is all it will say — a vivid scene with
+a punchline-shaped final beat.
 """
 
 import os
 
-LINE = "I read your three paragraphs twice and my thumb went on strike. k is the severance pay."
+LINE = "I read your three paragraphs twice. My thumb went on strike — k is all it will say."
 MAX_CHARS = 280  # the gate allows 1-280 characters
 
 
