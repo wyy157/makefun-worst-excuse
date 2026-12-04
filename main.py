@@ -10,9 +10,8 @@ last few words.
 
 def excuse():
     return (
-        "I read your three paragraphs twice, felt every word, and "
-        "then my thumb filed for emotional bankruptcy - k was the "
-        "settlement."
+        "I read your three paragraphs twice, felt every word, then "
+        "my thumb filed for emotional bankruptcy — k was the settlement."
     )
 
 
