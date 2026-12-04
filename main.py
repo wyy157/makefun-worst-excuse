@@ -9,17 +9,21 @@ a punchline-shaped final beat.
 
 import os
 
-LINE = "I read your three paragraphs twice. My thumb went on strike — k is all it will say."
-MAX_CHARS = 280  # the gate allows 1-280 characters
+TEXT = "I read your three paragraphs twice. My thumb went on strike — k is all it will say."
+LIMIT = 280  # the gate allows 1-280 characters, no word limit
+
+
+def entry_text():
+    text = TEXT.strip()
+    if not 1 <= len(text) <= LIMIT:
+        raise SystemExit("line is outside the 1-280 character gate")
+    return text
 
 
 def main():
-    line = LINE.strip()
-    if not 1 <= len(line) <= MAX_CHARS:
-        raise SystemExit("line is outside the 1-280 character gate")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
-        f.write(line)
+        f.write(entry_text())
 
 
 if __name__ == "__main__":
